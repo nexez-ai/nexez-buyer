@@ -6,7 +6,7 @@ description: >
   Nexez, including requests with location, budget, trust, readiness, category,
   industry, checkout, or negotiation requirements.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Find Nexez offers
@@ -47,3 +47,13 @@ For each candidate, include the available fields that matter to the request:
 - Listing link or slug
 
 End with the most useful next action, usually a comparison or dry-run validation.
+
+## Filter precision
+
+A search price band describes the listing, not necessarily every offer. Verify the exact offer price, currency, and pricing model before saying it meets a budget. Use returned match reasons, freshness, review counts, and location confidence when present; do not turn missing signals into negative ratings.
+
+## Native product facts
+
+Use returned fulfillment and product fields for variants, published stock, quantity limits, pickup details, delivery fees, and returns. Variant prices and delivery fees may change the total. Published stock is not reserved inventory, and a delivery radius alone blocks checkout until eligible ZIPs are configured. Digital file names describe the purchase; never request or expose private asset ids, paths, or licenses.
+
+For shipped goods, compare published US shipping regions, rates, free-shipping thresholds and handling time. Do not treat a pre-tax dry-run amount as a final total or infer that an unavailable tax-settings check means no sales tax applies.

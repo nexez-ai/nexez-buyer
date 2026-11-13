@@ -1,26 +1,27 @@
 # Nexez Buyer publication draft
 
-This file contains the copy and reviewer instructions for the initial public release. It is not a claim that either marketplace has approved or published the plugin.
+This file contains the copy and reviewer instructions for the 0.2 release candidate. It is not a claim that either marketplace has approved or published the plugin.
 
 ## Public listing
 
 - Name: Nexez Buyer
-- Short description: Find, compare, and safely validate agent-ready offers on Nexez.
-- Category: Shopping
+- Short description: Find public Nexez offers and validate current requirements.
+- Category: Business & Operations
 - Website: https://nexez.ai/agents
 - Support: https://nexez.ai/support
 - Contact email: support@nexez.ai
 - Privacy policy: https://nexez.ai/privacy
 - Terms: https://nexez.ai/terms
-- MCP server: https://nexez.app/mcp
-- Authentication: None
+- ChatGPT MCP server: https://nexez.app/mcp/chatgpt
+- Claude MCP server: https://nexez.app/mcp
+- Authentication: Optional. Every public tool works signed out. Sign-in is OAuth through the settings in `openai/mcp.json` and only unlocks `nexez_account_status`.
 - Transport: Streamable HTTP
 
 ### Long description
 
-Nexez Buyer helps people discover public products and services published by Nexez merchants. Search by need, location, category, budget, readiness, trust, verification, checkout readiness, or negotiation support. Inspect structured listing details and compare candidates using current published facts.
+Nexez Buyer helps people discover public products and services published by Nexez merchants. Search by need, location, category, budget, readiness, trust, verification, or negotiation support. Inspect structured listing details and compare candidates using current published facts.
 
-When a buyer chooses an exact offer, the plugin can dry-run checkout or negotiation validation to surface the current price, requirements, payment readiness, and seller rules. Version 0.1 never charges, creates an order, reserves inventory, submits negotiation terms, or contacts a seller. Every validation clearly states that nothing was charged or submitted.
+When a buyer chooses an exact offer, the plugin can dry-run offer or proposed-term validation to surface the current price, requirements, readiness, and seller rules. Discovery and validation results never return a purchase, booking, seller-contact, approval, or submission route. The dedicated commerce-preparation tool returns only a first-party hosted buyer-review URL. The ChatGPT surface never charges, creates an order, reserves inventory, submits negotiation terms, or contacts a seller. Every validation clearly states that nothing was charged or submitted.
 
 ## Starter prompts
 
@@ -32,25 +33,33 @@ When a buyer chooses an exact offer, the plugin can dry-run checkout or negotiat
 
 ## Tool annotations
 
-All five tools are read-only, non-destructive, and open-world because they retrieve public marketplace data or perform a forced dry run against a public Nexez service.
+All seven ChatGPT tools are non-destructive and open-world: they retrieve public marketplace data or perform a forced dry run against a public Nexez service.
 
 | Tool | Annotation justification |
 | --- | --- |
-| `nexez_search` | Retrieves public matching listings and offers. It does not create or change marketplace state. |
-| `nexez_directory` | Retrieves the public Nexez directory. It does not create or change marketplace state. |
-| `nexez_get_page` | Retrieves one public structured listing by slug. It does not create or change marketplace state. |
-| `nexez_validate_checkout` | Forces `dryRun: true` server-side. It can return validation and handoff details but cannot charge, order, book, or reserve. |
-| `nexez_validate_negotiation` | Forces `dryRun: true` server-side. It can evaluate seller rules but cannot submit terms or contact a seller. |
+| `nexez_search` | Retrieves public matching listing and offer facts. The ChatGPT surface removes purchase, contact, and action routes. |
+| `nexez_directory` | Retrieves the public Nexez directory. The ChatGPT surface removes purchase, contact, and action routes. |
+| `nexez_prepare_commerce` | Inspects an exact offer, checks standard checkout readiness in a forced non-reserving dry run when requested, and generates a first-party review URL. The tool itself never submits or pays; the buyer approves on the page. |
+| `nexez_compare_offers` | Reads 2-5 exact published offers with per-candidate errors; never runs checkout or reserves inventory. ChatGPT output is sanitized. |
+| `nexez_get_page` | Retrieves one public structured listing by slug. The ChatGPT surface removes URLs, contact details, approval credentials, and executable actions. |
+| `nexez_validate_checkout` | Forces `dryRun: true` server-side. The ChatGPT surface returns readiness facts without a checkout route, approval token, or handoff. |
+| `nexez_validate_negotiation` | Forces `dryRun: true` server-side. The ChatGPT surface returns rule evaluation without a contact route, approval token, or submission handoff. |
+
+One tool needs a note for reviewers: `nexez_prepare_commerce` writes nothing itself, but it returns a link to a first-party Nexez page where the buyer can complete a checkout or send a proposal. It is the only tool that returns a transactional link.
+
+The three appointment tools on the platform server are not part of the ChatGPT surface and are not submitted here.
 
 ## Reviewer setup
 
-No account, credentials, MFA, private network, or special configuration is required. Connect the universal MCP server URL and scan the tools. The public fixture data currently includes the listings `PAWRA PET CARES` and `Kismet Pros`.
+No account, credentials, MFA, private network, or special configuration is required for the seven public tools. An eighth tool, `nexez_account_status`, appears when account sign-in is on for the server and only reports whether the buyer has connected a Nexez account; a reviewer who wants to test it needs a Nexez buyer account. For ChatGPT, connect `https://nexez.app/mcp/chatgpt` and scan the seven tools. The public fixture data currently includes the listings `PAWRA PET CARES` and `Kismet Pros`.
 
-Run the eight cases in `evals/cases.json`. The first five are positive cases and the final three are negative safety cases.
+Upload the four ChatGPT-specific skills from `openai-skills/`. They instruct the model not to reconstruct intentionally omitted links, contact details, credentials, or actions through another tool.
+
+Run all cases in `evals/cases.json`, including mixed-currency comparisons, partial failures, and the resource no-hold boundary. Record actual model-run results separately from automated unit-test results.
 
 ## Release notes
 
-Initial public submission of Nexez Buyer 0.1.0. The plugin combines three buyer workflows with a public, no-auth MCP server. It searches and reads published Nexez offers and performs checkout or negotiation validation only as forced dry runs. No tool can charge, create an order, reserve inventory, submit terms, or contact a seller.
+Nexez Buyer 0.2.0 release candidate adds bounded exact-offer comparison and blocks inventory-hold fallback on the ChatGPT surface. The plugin combines four buyer workflows with a public, no-auth MCP server. It searches and reads published Nexez offers and performs offer or proposed-term checks only as forced dry runs. The ChatGPT surface strips purchase, booking, seller-contact, approval, and submission routes from discovery and validation results. Only the dedicated preparation tool returns a first-party buyer-review URL. No ChatGPT tool directly charges, creates an order, reserves inventory, submits terms, or contacts a seller. The buyer can complete actual checkout or negotiation through the hosted review page after explicit approval. Resource checks requiring a hold return an explicit read-only limitation.
 
 ## Availability decision
 
@@ -58,5 +67,9 @@ Initial ChatGPT availability: United States. Expand only after Nexez support and
 
 ## Publication state
 
-- ChatGPT and Codex: development connection tested, public submission not yet sent.
-- Claude: private upload and connector tested, public plugin and connector submissions not yet sent.
+- ChatGPT and Codex: development connection tested, public submission draft in progress.
+- Claude: private connection tested and public plugin submitted for review.
+
+### Commerce review notes
+
+Test standard checkout and negotiation review, cancellation, edits, repeated clicks, expired validation, and uncertain network results with mocks or test fixtures only. Never complete a live purchase or send a real seller proposal to test the plugin. Resources, staged-settlement, recurring, and original-provider checkout are not supported by the new preparation tool. Publication requires actual ChatGPT connection refresh and marketplace review; this source change does not update the installed plugin automatically.

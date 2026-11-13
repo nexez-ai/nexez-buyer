@@ -1,7 +1,7 @@
 {
   "name": "nexez-buyer",
-  "version": "0.1.0",
-  "description": "Find and compare published Nexez offers, then validate checkout or negotiation before a buyer-approved handoff.",
+  "version": "0.2.0",
+  "description": "Find and compare exact Nexez offers, check requirements, and prepare buyer-reviewed checkout or negotiation.",
   "author": {
     "name": "Nexez",
     "email": "support@nexez.ai",

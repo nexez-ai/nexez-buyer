@@ -1,7 +1,7 @@
 {
   "name": "nexez-buyer",
-  "version": "0.1.0",
-  "description": "Find and compare published Nexez offers, then validate checkout or negotiation before a buyer-approved handoff.",
+  "version": "0.2.0",
+  "description": "Find and compare exact Nexez offers, check requirements, and prepare buyer-reviewed checkout or negotiation.",
   "author": {
     "name": "Nexez",
     "email": "support@nexez.ai",
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "Nexez Buyer",
     "shortDescription": "Find and validate agent-ready offers.",
-    "longDescription": "Search Nexez businesses, compare structured offers, and validate checkout or negotiation before a buyer-approved handoff.",
+    "longDescription": "Discover published products and services, compare exact offers, validate requirements, and prepare a hosted checkout or negotiation page for the buyer to review and approve.",
     "developerName": "Nexez",
     "category": "Shopping",
     "capabilities": [
@@ -39,7 +39,7 @@
     "defaultPrompt": [
       "Find a highly rated photographer near Austin.",
       "Compare agent-ready website design offers.",
-      "Validate this offer before I continue to checkout."
+      "Check the current requirements for this exact offer."
     ]
   }
 }
