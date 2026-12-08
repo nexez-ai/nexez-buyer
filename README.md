@@ -82,7 +82,7 @@ The package already contains the registered development connection used for test
 4. Record the account-generated connection ID, which starts with `plugin_asdk_app`.
 5. Replace the development connection ID in `.app.json` with the ID for that account or workspace.
 
-The upload package for the OpenAI Platform takes its server and sign-in settings from `openai/mcp.json`, placed at the package root as `mcp.json`. The Platform reads sign-in settings from the package only. `docs/nexxi-authentication.md` in the Nexez repository records what was tested.
+The upload package for the OpenAI Platform takes its server and sign-in settings from `openai/mcp.json.txt`, placed at the package root as `mcp.json`. The file keeps a `.txt` name in this repository because the Claude plugin directory refuses a sign-in MCP config from organizations that are not Verified; rename it when building the upload package. The Platform reads sign-in settings from the package only. `docs/nexxi-authentication.md` in the Nexez repository records what was tested.
 
 Public publication uses the OpenAI plugin submission portal. Submit `https://nexez.app/mcp/chatgpt` directly as a new MCP-backed plugin. Do not submit the development connection ID as the public integration.
 

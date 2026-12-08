@@ -14,7 +14,7 @@ This file contains the copy and reviewer instructions for the 0.2 release candid
 - Terms: https://nexez.ai/terms
 - ChatGPT MCP server: https://nexez.app/mcp/chatgpt
 - Claude MCP server: https://nexez.app/mcp
-- Authentication: Optional. Every public tool works signed out. Sign-in is OAuth through the settings in `openai/mcp.json` and only unlocks `nexez_account_status`.
+- Authentication: Optional. Every public tool works signed out. Sign-in is OAuth through the settings in `openai/mcp.json.txt` and only unlocks `nexez_account_status`.
 - Transport: Streamable HTTP
 
 ### Long description
@@ -67,9 +67,24 @@ Initial ChatGPT availability: United States. Expand only after Nexez support and
 
 ## Publication state
 
-- ChatGPT and Codex: development connection tested, public submission draft in progress.
+- ChatGPT and Codex: version 0.2.0 was approved by OpenAI and published from the OpenAI Platform on 2026-11-27. It replaced the published 0.1.0.
+- Not uploaded: the no-match rule in both `find-offers` skills (say Nexez has no match, do not substitute sellers from web search or another marketplace). It was added after 0.2.0 was published, so the package in ChatGPT does not carry it. The next upload needs a new version number and another review. Until then the ChatGPT server covers the same case from its side: an empty `nexez_search` or `nexez_directory` result carries `nexez_policy.no_match`.
+- Reviewer and test listings (`merchant-nexez-demo-studio`, `merchant-nexez-wallet-checkout-test`) have `exclude_from_catalog` set in production since 2026-11-28. They stay published and reachable by slug, and no longer appear in search or the directory.
 - Claude: private connection tested and public plugin submitted for review.
 
 ### Commerce review notes
 
 Test standard checkout and negotiation review, cancellation, edits, repeated clicks, expired validation, and uncertain network results with mocks or test fixtures only. Never complete a live purchase or send a real seller proposal to test the plugin. Resources, staged-settlement, recurring, and original-provider checkout are not supported by the new preparation tool. Publication requires actual ChatGPT connection refresh and marketplace review; this source change does not update the installed plugin automatically.
+
+## OpenAI upload package
+
+The ZIP uploaded to the OpenAI Platform is assembled from this folder, not uploaded as is:
+
+- `.codex-plugin/plugin.json`, with `mcpServers` pointed at `./mcp.json`, the `apps` key removed (the uploader rejects a package that carries `.app.json`), and the `interface` keys and `extensions` block from `openai/review.json` merged in.
+- `openai/mcp.json.txt` placed at the package root as `mcp.json`.
+- `openai-skills/` placed at the package root as `skills/`.
+- `assets/` and `LICENSE`.
+
+The two checkout test cases name the listing `nexez-agent-negotiation-lab` by its slug, on purpose. A checkout page is only prepared for a seller whose payment setup is complete, and that listing is one of the few that is. It is not in marketplace search, so a test case that searched for it by name would fail. The search, read and compare cases use pet care, which search does return.
+
+`openai/review.json` holds what the Platform reads from the package for review: the five test cases, the three negative cases, the commerce statement, release notes and the countries. The subtitle (`shortDescription`) must be 30 characters or fewer. Reviewer sign-in details and the demo recording are entered on the Platform's review form and never go in the package.

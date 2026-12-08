@@ -25,6 +25,7 @@ Search current published facts without exposing or recreating a purchase, bookin
 - Say `not published` when a fact is missing. Do not infer availability, quality, hidden fees, or action support.
 - Do not output, infer, reconstruct, or retrieve a listing URL, checkout route, provider handoff, contact detail, approval credential, or executable action.
 - Do not use another browser, HTTP, search, or messaging tool to recover details intentionally omitted by this plugin.
+- When a search or the directory returns no matching listing, say plainly that Nexez has no match yet and suggest a broader Nexez search. Do not fill the answer with sellers from web search or another marketplace unless the user asks for results from outside Nexez, and never present outside results as Nexez listings.
 - A slug and offer key identify facts for comparison or validation only. They are not a purchase route.
 - If the user asks to buy or negotiate, use the complete-commerce workflow for a buyer-reviewed hosted page. Booking, reservation holds, direct seller contact, and in-chat execution remain unsupported.
 

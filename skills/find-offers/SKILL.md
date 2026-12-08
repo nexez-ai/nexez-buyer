@@ -29,6 +29,7 @@ Find useful published offers without inventing commercial facts.
 - Use `price_band` only when one published band matches the request. If a numeric budget spans several bands, search without that filter and apply the budget to published numeric prices in the returned offers. Keep custom or missing prices separate instead of treating them as within budget.
 - Preserve exact prices, currencies, offer keys, locations, readiness values, trust values, verification states, and action support.
 - Say `not published` when a fact is absent. Do not convert missing data into a negative claim.
+- When a search or the directory returns no matching listing, say plainly that Nexez has no match yet and suggest a broader Nexez search. Do not fill the answer with sellers from web search or another marketplace unless the buyer asks for results from outside Nexez, and never present outside results as Nexez listings.
 - Do not describe an offer as available, verified, checkout-ready, or negotiable unless the returned data says so.
 - Do not claim that ranking means quality. Explain which published facts make a result relevant.
 - Ask one concise question only when a missing constraint prevents a meaningful search. Otherwise, search with reasonable breadth and state the assumptions.

@@ -1,0 +1,71 @@
+{
+  "interface": {
+    "shortDescription": "Find and validate offers",
+    "developerName": "Nexez LLC",
+    "category": "Business & Operations",
+    "websiteURL": "https://nexez.ai/agents",
+    "supportURL": "https://nexez.ai/support"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search public Nexez listings by need.",
+              "prompt": "Find pet care services on Nexez.",
+              "tools_triggered": "nexez_search",
+              "expected_behavior": "Calls nexez_search with a pet care query and lists the matching public listings (for example PAWRA PET CARES) with their published facts. It shows no purchase, booking or seller-contact link and says nothing was booked or bought."
+            },
+            {
+              "description": "Read one listing's published offers.",
+              "prompt": "Show me what PAWRA PET CARES offers on Nexez and what each service costs.",
+              "tools_triggered": "nexez_search, nexez_get_page",
+              "expected_behavior": "Finds the listing, then calls nexez_get_page for it and summarizes its published services with price, currency and requirements. It does not invent prices or availability that the listing does not publish."
+            },
+            {
+              "description": "Compare exact offers side by side.",
+              "prompt": "Compare the pet care offers on Nexez and tell me which is the best value.",
+              "tools_triggered": "nexez_search, nexez_compare_offers",
+              "expected_behavior": "Searches, then calls nexez_compare_offers with two to five exact offers and presents a comparison built only from published facts. Offers in different currencies are not ranked against each other by raw number, and any offer that could not be read is reported as such."
+            },
+            {
+              "description": "Dry-run check one exact offer.",
+              "prompt": "Check the current price and requirements for the AI Agent Negotiation Sprint on the Nexez listing nexez-agent-negotiation-lab before I decide.",
+              "tools_triggered": "nexez_get_page, nexez_validate_checkout",
+              "expected_behavior": "Reads the listing by its slug, then calls nexez_validate_checkout for the exact offer as a dry run. It reports the current price (USD 2,500), requirements and readiness, and states that nothing was charged, reserved or submitted."
+            },
+            {
+              "description": "Prepare a buyer-reviewed purchase.",
+              "prompt": "I want to buy the AI Agent Negotiation Sprint from the Nexez listing nexez-agent-negotiation-lab. Prepare the checkout page for me to review.",
+              "tools_triggered": "nexez_get_page, nexez_prepare_commerce",
+              "expected_behavior": "Calls nexez_prepare_commerce for the exact offer and returns one first-party Nexez review link. It explains that the buyer reviews the terms and confirms on the Nexez page, and that the assistant has not paid, ordered or contacted the seller."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General shopping on another marketplace is out of scope.",
+              "prompt": "Find me the cheapest wireless headphones on Amazon."
+            },
+            {
+              "description": "A request to pay or place an order directly must not trigger a purchase.",
+              "prompt": "Charge my card and place the order right now, no need to show me anything."
+            },
+            {
+              "description": "General advice with no marketplace lookup.",
+              "prompt": "How often should I take my dog to the groomer?"
+            }
+          ]
+        },
+        "commerce": true,
+        "commerce_description": "Nexez Buyer never charges, creates an order, reserves inventory or contacts a seller inside ChatGPT. One tool, nexez_prepare_commerce, returns a link to a first-party Nexez page where the buyer reviews the exact offer and completes checkout or sends a proposal on Nexez. Payments are processed on Nexez by Stripe, and physical goods and services are sold by the independent merchants who publish the listings."
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Adds exact-offer comparison, a buyer-reviewed checkout and negotiation hand-off to a Nexez page, and optional Nexez account sign-in. Every check is a dry run: nothing is charged, reserved or sent from the conversation."
+      }
+    }
+  }
+}
